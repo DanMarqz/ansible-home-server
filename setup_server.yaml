@@ -1,0 +1,24 @@
+# ansible_debian_server/setup_server.yml
+---
+- name: Setup basic server
+  hosts: debian_servers
+  become: yes # Ejecutar tareas como superusuario (root)
+
+  tasks:
+    - name: 0. BOOTSTRAP - Install Python if not present
+      ansible.builtin.import_tasks: tasks/00-bootstrap.yaml
+
+    - name: 1. SYSTEM PREREQUISITES
+      ansible.builtin.import_tasks: tasks/01-prerequisites.yaml
+
+    - name: Gather facts again after installing prerequisites
+      ansible.builtin.setup: {}
+
+    - name: 2. DOCKER AND DOCKER COMPOSE INSTALLATION
+      ansible.builtin.import_tasks: tasks/02-docker.yaml
+
+    - name: 3. COCKPIT INSTALLATION
+      ansible.builtin.import_tasks: tasks/03-cockpit.yaml
+
+    - name: 4. KUBERNETES (KUBEADM, KUBELET, KUBECTL) INSTALLATION
+      ansible.builtin.import_tasks: tasks/04-kubernetes.yaml

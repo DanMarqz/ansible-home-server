@@ -1,0 +1,11 @@
+---
+- name: Bootstrap Debian server with Python
+  hosts: debian_servers
+  become: yes
+  gather_facts: no # Crucial: no intentes recolectar datos, ya que eso requiere Python
+
+  tasks:
+    - name: Install Python 3 using raw command for Ansible to work
+      ansible.builtin.raw: apt-get update && apt-get install -y python3
+      changed_when: true
+      register: result

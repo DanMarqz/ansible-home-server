@@ -1,0 +1,13 @@
+---
+- name: Update APT cache and install common prerequisites
+  ansible.builtin.apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+      - git
+      - vim
+    state: present
+    update_cache: yes
